@@ -1,0 +1,105 @@
+{
+  "name": "promptlite",
+  "displayName": "PromptLite",
+  "description": "Save AI coding credits. Token-optimized prompts for Copilot, Claude, and Cursor.",
+  "version": "0.1.0",
+  "publisher": "promptlite",
+  "repository": { "type": "git", "url": "https://github.com/promptlite/promptlite" },
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "AI"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "promptlite.optimizeClipboard",
+        "title": "PromptLite: Optimize Clipboard Prompt"
+      },
+      {
+        "command": "promptlite.openPanel",
+        "title": "PromptLite: Open Suggestion Panel"
+      },
+      {
+        "command": "promptlite.optimizeSelection",
+        "title": "PromptLite: Optimize Selection"
+      },
+      {
+        "command": "promptlite.optimizeDocument",
+        "title": "PromptLite: Optimize This File"
+      },
+      {
+        "command": "promptlite.setApiKey",
+        "title": "PromptLite: Set API Key (Pro)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "promptlite.optimizeSelection",
+          "when": "editorHasSelection",
+          "group": "1_modification@99"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "promptlite.optimizeClipboard",
+        "key": "ctrl+shift+alt+o",
+        "mac": "cmd+shift+alt+o"
+      },
+      {
+        "command": "promptlite.optimizeSelection",
+        "key": "ctrl+shift+alt+p",
+        "mac": "cmd+shift+alt+p",
+        "when": "editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "PromptLite",
+      "properties": {
+        "promptlite.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable PromptLite suggestions"
+        },
+        "promptlite.provider": {
+          "type": "string",
+          "enum": ["none", "anthropic", "openai"],
+          "default": "none",
+          "description": "AI provider for pro-tier semantic optimization"
+        },
+        "promptlite.minSavingsPercent": {
+          "type": "number",
+          "default": 5,
+          "description": "Only show suggestion when savings exceed this % threshold"
+        }
+      }
+    },
+    "chatParticipants": [
+      {
+        "id": "promptlite.optimizer",
+        "name": "promptlite",
+        "description": "Optimize your prompt to save tokens before sending"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "dev": "node esbuild.mjs --watch",
+    "test": "jest",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@promptlite/core": "*"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.0.0"
+  }
+}

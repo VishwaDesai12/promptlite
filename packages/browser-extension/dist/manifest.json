@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "PromptLite",
+  "version": "0.1.0",
+  "description": "Save AI credits automatically. Compresses your prompts before you send them.",
+  "browser_specific_settings": {
+    "gecko": { "id": "promptlite@promptlite.dev", "strict_min_version": "109.0" }
+  },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PromptLite"
+  }
+}
